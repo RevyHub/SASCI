@@ -1,0 +1,57 @@
+[
+    {
+        "observation": "Tom mentioned AI",
+        "source": "Tom",
+        "timestamp": "2026-11-23T14:22:36.550948"
+    },
+    {
+        "observation": "Tom mentioned cybersecurity",
+        "source": "Tom",
+        "timestamp": "2026-11-23T14:22:36.564956"
+    },
+    {
+        "observation": "Examined Phisher.py: LOW risk (score 3): files",
+        "source": "examiner",
+        "timestamp": "2026-12-06T18:59:36.536533"
+    },
+    {
+        "observation": "Examined bladeheart.py: LOW risk (score 0): nothing risky",
+        "source": "examiner",
+        "timestamp": "2026-12-06T19:00:46.245097"
+    },
+    {
+        "observation": "Examined rshell_198_168_1_30_4444.py: MEDIUM risk (score 13): process, network",
+        "source": "examiner",
+        "timestamp": "2026-12-06T19:01:56.944822"
+    },
+    {
+        "observation": "Examined usb_awareness_sim.py: LOW risk (score 0): nothing risky",
+        "source": "examiner",
+        "timestamp": "2026-12-06T19:02:27.025657"
+    },
+    {
+        "observation": "Examined DarkCore.py: HIGH risk (score 82): process, network, files, delete, persist, capture, sysinfo, native, secrets",
+        "source": "examiner",
+        "timestamp": "2026-12-06T19:02:38.009473"
+    },
+    {
+        "observation": "Examined encrypt.py: MEDIUM risk (score 11): process, files",
+        "source": "examiner",
+        "timestamp": "2026-12-06T19:03:35.222522"
+    },
+    {
+        "observation": "Examined polymorphic_payload.py: LOW risk (score 0): nothing risky",
+        "source": "examiner",
+        "timestamp": "2026-12-06T19:03:47.813387"
+    },
+    {
+        "observation": "Examined RekTech.py: HIGH risk (score 38): process, files, delete, sysinfo, native, secrets",
+        "source": "examiner",
+        "timestamp": "2026-12-06T19:03:54.960050"
+    },
+    {
+        "observation": "Examined r0ot.py: MEDIUM risk (score 7): process",
+        "source": "examiner",
+        "timestamp": "2026-12-06T19:04:07.766661"
+    }
+]

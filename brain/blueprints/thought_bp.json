@@ -1,0 +1,21 @@
+{
+    "required_fields": [
+        "thought",
+        "reason",
+        "confidence",
+        "source_memories",
+        "timestamp"
+    ],
+    "field_types": {
+        "thought": "str",
+        "reason": "str",
+        "confidence": "float",
+        "source_memories": "list",
+        "timestamp": "str",
+        "count": "int"
+    },
+    "confidence_range": {
+        "min": 0.0,
+        "max": 1.0
+    }
+}

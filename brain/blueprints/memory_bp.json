@@ -1,0 +1,17 @@
+{
+    "required_fields": [
+        "name",
+        "trust",
+        "interactions",
+        "notes",
+        "tags",
+        "last_interaction"
+    ],
+    "field_types": {
+        "name": "str",
+        "trust": "int",
+        "interactions": "int",
+        "notes": "list",
+        "tags": "list"
+    }
+}

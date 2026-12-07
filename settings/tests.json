@@ -1,0 +1,11 @@
+{
+    "enable_tests": true,
+    "memory_tests": true,
+    "thought_tests": true,
+    "belief_tests": true,
+    "journal_tests": true,
+    "security_tests": true,
+    "verbose_output": true,
+    "code_tests": true,
+    "autonomy_tests": true
+}

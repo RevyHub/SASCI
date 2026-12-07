@@ -1,0 +1,9 @@
+{
+    "voice_enabled": false,
+    "avatar_enabled": true,
+    "journal_enabled": true,
+    "logging_enabled": true,
+    "thought_generation": true,
+    "relationship_tracking": true,
+    "autonomous_mode": true
+}

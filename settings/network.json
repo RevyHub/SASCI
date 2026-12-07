@@ -1,0 +1,9 @@
+{
+    "internet_enabled": false,
+    "allowed_domains": [
+        "github.com",
+        "wikipedia.org"
+    ],
+    "download_files": false,
+    "web_learning": false
+}

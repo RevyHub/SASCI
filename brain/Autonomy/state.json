@@ -1,0 +1,89 @@
+{
+    "tick": 152,
+    "drives": {
+        "energy": 98.0,
+        "curiosity": 27.0,
+        "boredom": 0.0,
+        "social": 16.0
+    },
+    "pos": [
+        0.9,
+        0.2
+    ],
+    "history": [
+        "rest",
+        "look_out",
+        "call_out",
+        "wander",
+        "reflect",
+        "look_out",
+        "wander",
+        "look_out",
+        "wander",
+        "rest",
+        "wander",
+        "look_out",
+        "wander",
+        "look_out",
+        "wander",
+        "reflect",
+        "wander",
+        "call_out",
+        "rest",
+        "look_out"
+    ],
+    "examined": [],
+    "interests": [],
+    "requests": [
+        {
+            "id": 1,
+            "kind": "topic",
+            "key": "topic:python internals",
+            "text": "May I focus on learning about python internals?",
+            "reason": "It keeps coming up and I'm curious.",
+            "payload": {
+                "topic": "python internals"
+            },
+            "status": "pending",
+            "created": "2026-12-06T18:59:29",
+            "resolved": null,
+            "result": ""
+        },
+        {
+            "id": 2,
+            "kind": "cosmetic",
+            "key": "colour:teal",
+            "text": "May I change my colour to teal?",
+            "reason": "I'd like to look different.",
+            "payload": {
+                "colour": "#2ec4b6"
+            },
+            "status": "pending",
+            "created": "2026-12-06T18:59:45",
+            "resolved": null,
+            "result": ""
+        },
+        {
+            "id": 3,
+            "kind": "cosmetic",
+            "key": "hat:crown",
+            "text": "May I wear a crown?",
+            "reason": "I want to try something new.",
+            "payload": {
+                "hat": "crown"
+            },
+            "status": "pending",
+            "created": "2026-12-06T18:59:57",
+            "resolved": null,
+            "result": ""
+        }
+    ],
+    "next_id": 4,
+    "reflected_at": 20,
+    "last_tidy": 127,
+    "last_ask": 20,
+    "look": {
+        "colour": "#4cc9f0",
+        "hat": "antenna"
+    }
+}

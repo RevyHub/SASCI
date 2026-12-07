@@ -1,0 +1,9 @@
+{
+    "required_fields": ["entry", "mood", "kind", "timestamp"],
+    "field_types": {
+        "entry": "str",
+        "mood": "str",
+        "kind": "str",
+        "timestamp": "str"
+    }
+}

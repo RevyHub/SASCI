@@ -1,0 +1,10 @@
+{
+    "required_fields": ["belief", "confidence", "evidence", "timestamp"],
+    "field_types": {
+        "belief": "str",
+        "confidence": "float",
+        "evidence": "int",
+        "timestamp": "str"
+    },
+    "confidence_range": {"min": 0.0, "max": 1.0}
+}

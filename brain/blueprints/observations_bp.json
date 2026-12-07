@@ -1,0 +1,12 @@
+{
+    "required_fields": [
+        "observation",
+        "source",
+        "timestamp"
+    ],
+    "field_types": {
+        "observation": "str",
+        "source": "str",
+        "timestamp": "str"
+    }
+}

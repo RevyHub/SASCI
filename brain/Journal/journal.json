@@ -1,0 +1,116 @@
+[
+    {
+        "entry": "Last thing I noticed: \"Tom mentioned cybersecurity\".",
+        "mood": "content",
+        "kind": "reflection",
+        "timestamp": "2026-12-06T18:59:23.247604"
+    },
+    {
+        "entry": "I examined Phisher.py. LOW risk (score 3): files.",
+        "mood": "curious",
+        "kind": "examination",
+        "timestamp": "2026-12-06T18:59:36.555806"
+    },
+    {
+        "entry": "My strongest thought: \"Phisher.py is LOW risk code\" (80% sure).",
+        "mood": "content",
+        "kind": "reflection",
+        "timestamp": "2026-12-06T18:59:38.549341"
+    },
+    {
+        "entry": "I examined bladeheart.py. LOW risk (score 0): nothing risky.",
+        "mood": "curious",
+        "kind": "examination",
+        "timestamp": "2026-12-06T19:00:46.266567"
+    },
+    {
+        "entry": "My strongest thought: \"bladeheart.py is LOW risk code\" (80% sure).",
+        "mood": "content",
+        "kind": "reflection",
+        "timestamp": "2026-12-06T19:00:49.738136"
+    },
+    {
+        "entry": "I examined rshell_198_168_1_30_4444.py. MEDIUM risk (score 13): process, network.",
+        "mood": "curious",
+        "kind": "examination",
+        "timestamp": "2026-12-06T19:01:56.961595"
+    },
+    {
+        "entry": "My strongest thought: \"rshell_198_168_1_30_4444.py is MEDIUM risk code\" (80% sure).",
+        "mood": "content",
+        "kind": "reflection",
+        "timestamp": "2026-12-06T19:02:02.332729"
+    },
+    {
+        "entry": "I examined usb_awareness_sim.py. LOW risk (score 0): nothing risky.",
+        "mood": "curious",
+        "kind": "examination",
+        "timestamp": "2026-12-06T19:02:27.042160"
+    },
+    {
+        "entry": "My strongest thought: \"usb_awareness_sim.py is LOW risk code\" (80% sure).",
+        "mood": "content",
+        "kind": "reflection",
+        "timestamp": "2026-12-06T19:02:27.815457"
+    },
+    {
+        "entry": "I examined DarkCore.py. HIGH risk (score 82): process, network, files, delete, persist, capture, sysinfo, native, secrets.",
+        "mood": "curious",
+        "kind": "examination",
+        "timestamp": "2026-12-06T19:02:38.028775"
+    },
+    {
+        "entry": "My strongest thought: \"DarkCore.py is HIGH risk code\" (80% sure).",
+        "mood": "content",
+        "kind": "reflection",
+        "timestamp": "2026-12-06T19:02:39.832475"
+    },
+    {
+        "entry": "I examined encrypt.py. MEDIUM risk (score 11): process, files.",
+        "mood": "curious",
+        "kind": "examination",
+        "timestamp": "2026-12-06T19:03:35.244862"
+    },
+    {
+        "entry": "My strongest thought: \"encrypt.py is MEDIUM risk code\" (80% sure).",
+        "mood": "content",
+        "kind": "reflection",
+        "timestamp": "2026-12-06T19:03:37.078650"
+    },
+    {
+        "entry": "I examined polymorphic_payload.py. LOW risk (score 0): nothing risky.",
+        "mood": "curious",
+        "kind": "examination",
+        "timestamp": "2026-12-06T19:03:47.829715"
+    },
+    {
+        "entry": "My strongest thought: \"polymorphic_payload.py is LOW risk code\" (80% sure).",
+        "mood": "content",
+        "kind": "reflection",
+        "timestamp": "2026-12-06T19:03:48.596353"
+    },
+    {
+        "entry": "I examined RekTech.py. HIGH risk (score 38): process, files, delete, sysinfo, native, secrets.",
+        "mood": "curious",
+        "kind": "examination",
+        "timestamp": "2026-12-06T19:03:54.982201"
+    },
+    {
+        "entry": "My strongest thought: \"RekTech.py is HIGH risk code\" (80% sure).",
+        "mood": "content",
+        "kind": "reflection",
+        "timestamp": "2026-12-06T19:03:55.235582"
+    },
+    {
+        "entry": "I examined r0ot.py. MEDIUM risk (score 7): process.",
+        "mood": "curious",
+        "kind": "examination",
+        "timestamp": "2026-12-06T19:04:07.788417"
+    },
+    {
+        "entry": "My strongest thought: \"r0ot.py is MEDIUM risk code\" (80% sure).",
+        "mood": "content",
+        "kind": "reflection",
+        "timestamp": "2026-12-06T19:04:08.566438"
+    }
+]
