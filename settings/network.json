@@ -1,8 +1,10 @@
 {
-    "internet_enabled": false,
+    "_comment": "By default, the AI has access to the internet",
+    "internet_enabled": true,
     "allowed_domains": [
         "github.com",
-        "wikipedia.org"
+        "wikipedia.org",
+        "reddit.com"
     ],
     "download_files": false,
     "web_learning": false

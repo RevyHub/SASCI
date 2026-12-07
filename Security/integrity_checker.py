@@ -7,7 +7,6 @@ from Security.security_manager import audit
 
 SKIP = {"__pycache__", "venv", ".venv", "site-packages", ".git"}
 
-
 def _hash_tree():
     out = {}
     for p in sorted(paths.ROOT.rglob("*.py")):
@@ -16,13 +15,11 @@ def _hash_tree():
         out[p.relative_to(paths.ROOT).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
     return out
 
-
 def snapshot():
     data = _hash_tree()
     save_json(paths.INTEGRITY_FILE, data)
     audit("integrity_snapshot", files=len(data))
     return data
-
 
 def verify():
     saved = load_json(paths.INTEGRITY_FILE, None)

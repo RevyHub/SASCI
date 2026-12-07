@@ -1,9 +1,7 @@
 from datetime import datetime
-
 from brain import paths
 from brain.storage import load_json, save_json
 from brain.validator import load_blueprint, validate
-
 
 def _normalise(memory):
     """Upgrade older records that are missing newer fields."""
@@ -14,14 +12,11 @@ def _normalise(memory):
     memory.setdefault("last_interaction", None)
     return memory
 
-
 def load_memories():
     return [_normalise(m) for m in load_json(paths.MEMORY_FILE, [])]
 
-
 def save_memories(memories):
     save_json(paths.MEMORY_FILE, memories)
-
 
 def add_memory(name):
     memories = load_memories()
@@ -34,7 +29,6 @@ def add_memory(name):
     save_memories(memories)
     return True
 
-
 def _update(name, change):
     memories = load_memories()
     for memory in memories:
@@ -44,13 +38,11 @@ def _update(name, change):
             return True
     return False
 
-
 def update_interaction(name):
     def change(memory):
         memory["interactions"] += 1
         memory["last_interaction"] = datetime.now().isoformat()
     return _update(name, change)
-
 
 def add_tag(name, tag):
     def change(memory):

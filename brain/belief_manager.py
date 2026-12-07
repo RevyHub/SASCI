@@ -1,14 +1,11 @@
 from datetime import datetime
-
 from brain import paths
 from brain.storage import load_json, save_json
 from brain.thought_manager import load_thoughts
 from brain.validator import load_blueprint, validate
 
-
 def load_beliefs():
     return load_json(paths.BELIEF_FILE, [])
-
 
 def add_belief(belief, confidence, evidence):
     entry = {"belief": belief, "confidence": confidence, "evidence": evidence,
@@ -24,7 +21,6 @@ def add_belief(belief, confidence, evidence):
     beliefs.append(entry)
     save_json(paths.BELIEF_FILE, beliefs)
     return True
-
 
 def promote_from_thoughts(min_confidence=0.85, min_count=3):
     """A thought SASCI keeps having becomes a belief. Returns the newly formed beliefs."""

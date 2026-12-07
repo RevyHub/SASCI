@@ -5,14 +5,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from brain import paths  # noqa: E402
-from brain.memory_manager import load_memories  # noqa: E402
-from brain.observation_manager import load_observations  # noqa: E402
-from brain.storage import load_json, save_json  # noqa: E402
-from brain.thought_manager import load_thoughts  # noqa: E402
-from brain.belief_manager import load_beliefs  # noqa: E402
-from Security import security_manager as sec  # noqa: E402
-
+from brain import paths
+from brain.memory_manager import load_memories
+from brain.observation_manager import load_observations
+from brain.storage import load_json, save_json
+from brain.thought_manager import load_thoughts
+from brain.belief_manager import load_beliefs
+from Security import security_manager as sec
 
 def open_panel(master=None):
     """Open the console. With a parent window it is a popup; alone it runs its own loop."""
@@ -77,7 +76,6 @@ def open_panel(master=None):
     if master is None:
         root.mainloop()
     return root
-
 
 if __name__ == "__main__":
     open_panel()

@@ -31,13 +31,11 @@ TOPICS = ["network forensics", "penetration testing", "python internals", "log a
 SELF_FILES = ["brain/brain_manager.py", "brain/thought_manager.py", "brain/validator.py"]
 CODE_EXT = tuple(code_examiner.LANGS) + (".zip",)
 
-
 def _clamp(v):
     return max(0.0, min(100.0, v))
 
 def _now():
     return datetime.now().isoformat(timespec="seconds")
-
 
 def _default_state():
     return {"tick": 0, "drives": {"energy": 80.0, "curiosity": 50.0, "boredom": 20.0, "social": 30.0},
@@ -55,7 +53,6 @@ def learn_from_report(report, source="examiner"):
                 reason="Static analysis of code I was given", confidence=0.8, source_memories=[])
     journal_manager.add_entry(f"I examined {report['name']}. {line}.", "curious", "examination")
     return line
-
 
 class Autonomy:
     def __init__(self, seed=None):

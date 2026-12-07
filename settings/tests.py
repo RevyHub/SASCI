@@ -21,18 +21,15 @@ TEST_FILE = ROOT / "settings" / "tests.json"
 results = {"pass": 0, "fail": 0}
 VERBOSE = True
 
-
 def check(condition, label):
     results["pass" if condition else "fail"] += 1
     if not condition or VERBOSE:
         print(f"  [{'PASS' if condition else 'FAIL'}] {label}")
 
-
 def quiet(fn, *args):
     """Run something that prints, discarding the output."""
     with contextlib.redirect_stdout(io.StringIO()):
         return fn(*args)
-
 
 def sandbox():
     tmp = Path(tempfile.mkdtemp(prefix="sasci_test_"))
@@ -43,14 +40,11 @@ def sandbox():
     paths.use_root(tmp)
     return tmp
 
-
 def set_setting(path, **values):
     data = load_json(path, {})
     data.update(values)
     save_json(path, data)
 
-
-# ---------------------------------------------------------------- groups
 def run_memory_tests():
     print("\n=== Memory Tests ===")
     from brain.memory_manager import add_memory, load_memories, update_interaction
@@ -61,7 +55,6 @@ def run_memory_tests():
     save_json(paths.MEMORY_FILE, [{"name": "Old", "trust": 50, "interactions": 4, "last_interaction": None}])
     old = load_memories()[0]
     check(old["notes"] == [] and old["tags"] == [], "old-style records get notes/tags filled in")
-
 
 def run_thought_tests():
     print("\n=== Thought Tests ===")
@@ -79,7 +72,6 @@ def run_thought_tests():
     noted = quiet(brain.process_interaction, "Tom", "I like AI and cybersecurity.")
     check(len(noted) == 2, "real topics are noticed")
 
-
 def run_belief_tests():
     print("\n=== Belief Tests ===")
     from brain.belief_manager import load_beliefs, promote_from_thoughts
@@ -89,13 +81,11 @@ def run_belief_tests():
     check("Tom mentioned Rust" in promote_from_thoughts(), "a thought seen 4 times becomes a belief")
     check(promote_from_thoughts() == [] and len(load_beliefs()) == 1, "promotion is not repeated")
 
-
 def run_journal_tests():
     print("\n=== Journal Tests ===")
     from brain.journal_manager import add_entry, load_journal
     check(add_entry("hello", "content", "note") and len(load_journal()) == 1, "entry saved")
     check(not add_entry(123, "content", "note"), "non-string entry rejected")
-
 
 def run_security_tests():
     print("\n=== Security Tests ===")
@@ -113,7 +103,6 @@ def run_security_tests():
     (paths.ROOT / "x.py").write_text("print(2)\n")
     check(ic.verify()["modified"] == ["x.py"], "a modified file is detected")
     check("x.py" in (paths.AUDIT_LOG.read_text() if paths.AUDIT_LOG.exists() else ""), "change written to audit log")
-
 
 def run_code_tests():
     print("\n=== Code Examiner Tests ===")
@@ -154,7 +143,6 @@ def run_code_tests():
     (folder / "ok.py").write_text("print(1)\n")
     (folder / "link.py").symlink_to("/etc/passwd")
     check(len(ce.examine_path(folder)["files"]) == 1, "symlinks inside a folder are skipped")
-
 
 def run_autonomy_tests():
     print("\n=== Autonomy Tests ===")
@@ -223,12 +211,10 @@ def run_autonomy_tests():
     check(ev and ev["action"] == "halted" and not e.enabled, "autonomous_mode=false halts it")
     set_setting(paths.FEATURES_FILE, autonomous_mode=True)
 
-
 GROUPS = [("memory_tests", run_memory_tests), ("thought_tests", run_thought_tests),
           ("belief_tests", run_belief_tests), ("journal_tests", run_journal_tests),
           ("security_tests", run_security_tests), ("code_tests", run_code_tests),
           ("autonomy_tests", run_autonomy_tests)]
-
 
 def main():
     global VERBOSE
@@ -247,7 +233,6 @@ def main():
         shutil.rmtree(tmp, ignore_errors=True)
     print(f"\n{results['pass']} passed, {results['fail']} failed.")
     return 1 if results["fail"] else 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

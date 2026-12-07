@@ -1,5 +1,4 @@
 """Safe JSON load/save shared by every manager.
-
 - Atomic writes (temp file + replace) so a crash never leaves half a file.
 - A corrupt file is moved aside as *.corrupt instead of being silently overwritten.
 """
@@ -7,7 +6,6 @@ import json
 import os
 import tempfile
 from pathlib import Path
-
 
 def load_json(path, default):
     path = Path(path)
@@ -25,7 +23,6 @@ def load_json(path, default):
         except OSError:
             pass
         return default
-
 
 def save_json(path, data):
     path = Path(path)

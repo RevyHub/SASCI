@@ -1,17 +1,13 @@
 from datetime import datetime
-
 from brain import paths
 from brain.storage import load_json, save_json
 from brain.validator import load_blueprint, validate
 
-
 def load_thoughts():
     return load_json(paths.THOUGHT_FILE, [])
 
-
 def save_thoughts(thoughts):
     save_json(paths.THOUGHT_FILE, thoughts)
-
 
 def add_thought(thought, reason, confidence, source_memories=None):
     """Add a thought. Thinking the same thing again strengthens it (+0.05 confidence)

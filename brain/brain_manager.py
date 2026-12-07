@@ -1,5 +1,4 @@
 import re
-
 from brain.memory_manager import add_memory, update_interaction, add_tag
 from brain.thought_manager import add_thought
 from brain.observation_manager import add_observation
@@ -11,7 +10,6 @@ NOTICE = {
     "mentioned cybersecurity": (r"\b(cyber ?security|infosec|pentest\w*|penetration testing|forensics)\b", "cybersecurity"),
     "prefers step-by-step learning": (r"\bstep[ -]by[ -]step\b", "step-by-step"),
 }
-
 
 class BrainManager:
     def __init__(self):
@@ -40,6 +38,5 @@ class BrainManager:
         for observation in observations:
             add_thought(thought=observation, reason="Generated from interaction analysis",
                         confidence=0.70, source_memories=[])
-
 
 brain = BrainManager()

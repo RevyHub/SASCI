@@ -1,11 +1,9 @@
 """Tiny file logger (respects features.json -> logging_enabled)."""
 from datetime import datetime
-
 from brain import paths
 from brain.storage import load_json
 
 MAX_LOG_BYTES = 1_000_000
-
 
 def append_line(path, text):
     """Append one line to a log file, rotating it at ~1 MB. Never raises."""
@@ -17,7 +15,6 @@ def append_line(path, text):
             f.write(text + "\n")
     except OSError:
         pass
-
 
 def log(message, level="INFO"):
     if not load_json(paths.FEATURES_FILE, {}).get("logging_enabled", True):

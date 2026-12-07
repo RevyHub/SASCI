@@ -1,13 +1,13 @@
 """Static code examiner - stdlib only, no LLM.
-
 Reads code and reports WHAT IT DOES: imports, functions, and risky behaviour
 (files, network, processes, dynamic code, persistence, obfuscation, ...).
 It NEVER runs, imports or evals the code it reads. Python is analysed with the
 `ast` module; other languages (JS, shell, PowerShell, batch, PHP...) and
 unparseable Python fall back to pattern rules.
-
-    examine_source(text, name) -> report        examine_path(file|folder|zip) -> report
-    render(report) -> readable text             summary_line(report) -> one line
+examine_source(text, name) -> report
+examine_path(file|folder|zip) -> report
+render(report) -> readable text
+summary_line(report) -> one line
 """
 import ast
 import math
@@ -18,9 +18,12 @@ from collections import Counter, defaultdict
 from fnmatch import fnmatchcase
 from pathlib import Path
 
-MAX_BYTES = 2_000_000          # per file
-MAX_FILES = 400                # per folder / zip
-MAX_ZIP_TOTAL = 30_000_000     # total bytes read from one zip (zip-bomb guard)
+MAX_BYTES = 2_000_000
+# per file
+MAX_FILES = 400
+# per folder / zip
+MAX_ZIP_TOTAL = 30_000_000
+# total bytes read from one zip (zip-bomb guard)
 SKIP_DIRS = {".git", "node_modules", "__pycache__", "venv", ".venv", "site-packages"}
 STDLIB = set(getattr(sys, "stdlib_module_names", ())) | {"__future__"}
 
@@ -98,7 +101,7 @@ IMPORT_CATS = {  # importing these is itself a signal (call-level findings score
     "ftplib": ("network", 1), "urllib.request": ("network", 1), "http.client": ("network", 1),
 }
 
-# ---- text-level indicators (all languages) ----
+# text-level indicators (all languages)
 URL_RE = re.compile(r"https?://[^\s'\"<>)\]]+", re.I)
 IP_RE = re.compile(r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])")
 PERSIST_RE = re.compile(
@@ -148,9 +151,6 @@ COMBOS = [
     ({"obfuscation", "exec"}, 4, "hides content AND executes code"),
 ]
 
-
-# --------------------------------------------------------------------------- Python AST
-
 def _dotted(node):
     parts = []
     while isinstance(node, ast.Attribute):
@@ -165,7 +165,6 @@ def _dotted(node):
         parts.append("?")
     return ".".join(reversed(parts))
 
-
 def _const_str(node):
     if isinstance(node, ast.Constant) and isinstance(node.value, (str, bytes)):
         v = node.value
@@ -174,11 +173,9 @@ def _const_str(node):
         return " ".join(_const_str(e) for e in node.elts)
     return None
 
-
 def _short(text, n=70):
     text = str(text).replace("\n", " ")
     return text if len(text) <= n else text[: n - 3] + "..."
-
 
 class _Analyzer(ast.NodeVisitor):
     def __init__(self):
@@ -198,7 +195,7 @@ class _Analyzer(ast.NodeVisitor):
         self._env_seen = False
         self._import_seen = set()
 
-    # -- helpers
+# helpers
     def _scope(self):
         return "function" if self.func_depth else "main" if self.main_depth else "module"
 
@@ -215,7 +212,7 @@ class _Analyzer(ast.NodeVisitor):
             head = self.alias[base] + ("()" if paren else "")
         return head + ("." + rest if rest else "")
 
-    # -- imports
+# imports
     def _import_finding(self, node, full):
         for key in (full, full.rsplit(".", 1)[0] if "." in full else None):
             if key in IMPORT_CATS and key not in self._import_seen:
@@ -242,7 +239,7 @@ class _Analyzer(ast.NodeVisitor):
             if not node.level:
                 self._import_finding(node, full)
 
-    # -- structure
+# structure
     def _function(self, node):
         qual = ".".join(self.class_stack + [node.name])
         args = [a.arg for a in node.args.posonlyargs + node.args.args + node.args.kwonlyargs]
@@ -296,7 +293,7 @@ class _Analyzer(ast.NodeVisitor):
             self._add(node, "sysinfo", "os.environ", "reads environment variables", 1)
         self.generic_visit(node)
 
-    # -- calls
+# calls
     def _classify(self, name):
         last = name.rsplit(".", 1)[-1]
         if last in INJECTION:
@@ -353,18 +350,14 @@ class _Analyzer(ast.NodeVisitor):
             detail = f"deletes {arg0 if arg0 else 'a path built at runtime'}"
         self._add(node, cat, name + "()", detail, sev)
 
-
-# --------------------------------------------------------------------------- text scanning
-
+# text scanning
 def _entropy(s):
     c, n = Counter(s), len(s)
     return -sum(v / n * math.log2(v / n) for v in c.values())
 
-
 def _valid_ip(ip):
     p = [int(x) for x in ip.split(".")]
     return all(0 <= x <= 255 for x in p) and p[0] not in (0, 127, 255)
-
 
 def _generic_rules(lines):
     out, per_rule = [], Counter()
@@ -376,7 +369,6 @@ def _generic_rules(lines):
                 out.append({"line": i, "category": cat, "call": rx.search(line).group(0).strip()[:40],
                             "detail": detail, "severity": sev, "scope": "n/a"})
     return out
-
 
 def _text_indicators(source, lines, rep):
     """URLs/IPs (info only) plus persistence, secret locations, hardcoded keys, obfuscation (scored)."""
@@ -417,8 +409,7 @@ def _text_indicators(source, lines, rep):
     return out
 
 
-# --------------------------------------------------------------------------- scoring + explanation
-
+# scoring + explanation
 def _score(findings):
     by = defaultdict(list)
     for f in findings:
@@ -432,7 +423,6 @@ def _score(findings):
             combos.append(text)
     level = "LOW" if total < 6 else "MEDIUM" if total < 15 else "HIGH"
     return level, total, combos, {c: len(v) for c, v in by.items()}
-
 
 def _explain(rep):
     out = []
@@ -460,7 +450,6 @@ def _explain(rep):
     if not rep["findings"]:
         out.append("No file, network, process or dynamic-code activity found - looks like pure computation / data handling.")
     return out
-
 
 def examine_source(source, name="<pasted>"):
     source = source[:MAX_BYTES]
@@ -514,16 +503,13 @@ def examine_source(source, name="<pasted>"):
     return rep
 
 
-# --------------------------------------------------------------------------- files, folders, zips
-
+# files, folders, zips
 def _read_text(path):
     with open(path, "rb") as f:
         return f.read(MAX_BYTES + 1)[:MAX_BYTES].decode("utf-8", "replace")
 
-
 def _is_code(name):
     return Path(name).suffix.lower() in LANGS
-
 
 def _iter_dir(root):
     n = 0
@@ -535,7 +521,6 @@ def _iter_dir(root):
         if n > MAX_FILES:
             return
         yield rel.as_posix(), _read_text(p)
-
 
 def _iter_zip(path):
     """Reads members in memory with hard limits. Nothing is ever extracted to disk."""
@@ -552,7 +537,6 @@ def _iter_zip(path):
             total += len(data)
             yield info.filename, data.decode("utf-8", "replace")
 
-
 def _bundle(name, items):
     files = [examine_source(text, rel) for rel, text in items]
     cats = Counter()
@@ -563,7 +547,6 @@ def _bundle(name, items):
     return {"bundle": True, "name": name, "files": files, "level": level,
             "score": max((r["score"] for r in files), default=0), "categories": dict(cats),
             "lines": sum(r["lines"] for r in files)}
-
 
 def examine_path(path):
     p = Path(path)
@@ -576,13 +559,11 @@ def examine_path(path):
     return examine_source(_read_text(p), p.name)
 
 
-# --------------------------------------------------------------------------- output
-
+# output
 def summary_line(rep):
     cats = ", ".join(c for c in ORDER if c in rep["categories"]) or "nothing risky"
     extra = f" across {len(rep['files'])} files" if rep.get("bundle") else ""
     return f"{rep['level']} risk (score {rep['score']}){extra}: {cats}"
-
 
 def render(rep, detail=True):
     if rep.get("bundle"):

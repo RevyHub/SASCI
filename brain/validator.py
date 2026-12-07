@@ -3,22 +3,21 @@ from brain.logs.logger import log
 
 TYPES = {"str": str, "int": int, "float": float, "list": list, "dict": dict, "bool": bool}
 
-
 def load_blueprint(path):
     """Missing or empty blueprint -> {} (validates anything) instead of crashing."""
     return load_json(path, {})
-
 
 def _type_ok(value, type_name):
     expected = TYPES.get(type_name)
     if expected is None:
         return True
-    if isinstance(value, bool):          # True/False are ints in Python - don't allow them as numbers
+    if isinstance(value, bool):
+# True/False are ints in Python - don't allow them as numbers
         return type_name == "bool"
-    if type_name == "float":             # 1 is a fine confidence value
+    if type_name == "float":
+# 1 is a fine confidence value
         return isinstance(value, (int, float))
     return isinstance(value, expected)
-
 
 def validate(data, blueprint):
     for field in blueprint.get("required_fields", []):
