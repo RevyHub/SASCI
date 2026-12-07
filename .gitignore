@@ -1,0 +1,22 @@
+# bytecode
+__pycache__/
+*.pyc
+
+# SASCI's personal runtime state - stays on your machine
+brain/Memories/memories.json
+brain/Observations/observations.json
+brain/Thoughts/thoughts.json
+brain/Beliefs/beliefs.json
+brain/Journal/journal.json
+brain/Autonomy/state.json
+brain/logs/*.log
+brain/Inbox/*
+!brain/Inbox/.gitkeep
+Security/*.log
+Security/integrity.json
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
